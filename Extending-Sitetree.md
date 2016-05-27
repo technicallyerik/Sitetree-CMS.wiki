@@ -52,3 +52,40 @@ The base class gives you access to the SqlConnection via `Db`.
             Db.Query<MyThing>(.....);
         }
     }
+
+If you need to access the connection string yourself to use your own ORM, you can access this via the configuration class:
+
+`Sitetree.Core.Helpers.SitetreeConfiguration.ConnectionString`
+
+### Routing
+
+If your library needs to return content at custom routes, create a class that implements `IRequestHandler` and exports via [MEF](https://msdn.microsoft.com/en-us/library/dd460648(v=vs.110).aspx).
+
+When setting the order, 0 to 100 are reserved to core Sitetree routing, and Int32.MaxValue is reserved for the core not-found handler.
+
+If you want to use AutoFac in conjunction with your routing handler, add `[ImportingConstructor]` to your constructor.  The Sitetree core has a bridge between MEF and Autofac.
+
+    [Export(typeof (IRequestHandler))]
+    public class MyRoutingHandler : IRequestHandler
+    {
+        [ImportingConstructor]
+        public MyRoutingHandler(IMyRepository myRepository) 
+        {
+            ...
+        }
+
+        public int Order => 5000;
+
+        public bool HandleRequest(HttpContext context)
+        {
+            // Do something
+
+            ...
+
+            if(contentIsReturned)
+                return true;
+
+            return false;
+            
+        }
+    }
