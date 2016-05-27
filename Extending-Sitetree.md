@@ -57,7 +57,7 @@ If you need to access the connection string yourself to use your own ORM, you ca
 
 `Sitetree.Core.Helpers.SitetreeConfiguration.ConnectionString`
 
-### Routing
+## Routing
 
 If your library needs to return content at custom routes, create a class that implements `IRequestHandler` and exports via [MEF](https://msdn.microsoft.com/en-us/library/dd460648(v=vs.110).aspx).
 
